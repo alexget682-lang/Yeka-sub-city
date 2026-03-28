@@ -1,0 +1,59 @@
+import React, { useState } from 'react';
+import { Trash2, Truck, Newspaper, AlertCircle, Plus, ChevronRight } from 'lucide-react';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('news');
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+      {/* Header */}
+      <header className="bg-green-700 text-white p-6 shadow-lg">
+        <h1 className="text-2xl font-bold">Yeka Cleansing</h1>
+        <p className="text-sm opacity-80">Smart Asset Management | Dev: Alex</p>
+      </header>
+
+      {/* Main Content */}
+      <main className="p-4">
+        {activeTab === 'news' && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold text-gray-800">Latest News</h2>
+            <div className="bg-white p-4 rounded-xl shadow border-l-4 border-green-500">
+              <span className="text-xs font-bold text-green-600 uppercase">Woreda 9</span>
+              <h3 className="font-bold text-lg">Compost Training</h3>
+              <p className="text-gray-600 text-sm">Successful institutional training conducted today.</p>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'assets' && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold text-gray-800">Asset Tracking</h2>
+            <div className="bg-white p-4 rounded-xl shadow flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-blue-100 text-blue-600 rounded-lg"><Truck size={24} /></div>
+                <div>
+                  <h3 className="font-bold">Waste Compactor 01</h3>
+                  <p className="text-xs text-gray-500">Active • Woreda 11</p>
+                </div>
+              </div>
+              <ChevronRight className="text-gray-400" />
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3 shadow-2xl">
+        <button onClick={() => setActiveTab('news')} className={`flex flex-col items-center ${activeTab === 'news' ? 'text-green-700' : 'text-gray-400'}`}>
+          <Newspaper size={24} /><span className="text-xs">News</span>
+        </button>
+        <button onClick={() => setActiveTab('assets')} className={`flex flex-col items-center ${activeTab === 'assets' ? 'text-green-700' : 'text-gray-400'}`}>
+          <Truck size={24} /><span className="text-xs">Assets</span>
+        </button>
+        <button onClick={() => setActiveTab('report')} className={`flex flex-col items-center ${activeTab === 'report' ? 'text-green-700' : 'text-gray-400'}`}>
+          <AlertCircle size={24} /><span className="text-xs">Report</span>
+        </button>
+      </nav>
+    </div>
+  );
+}
