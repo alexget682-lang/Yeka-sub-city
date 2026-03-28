@@ -1,59 +1,53 @@
-import React, { useState } from 'react';
-import { Trash2, Truck, Newspaper, AlertCircle, Plus, ChevronRight } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeka Smart Cleansing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col shadow-xl bg-white">
+        <header class="bg-green-700 text-white p-6 shadow-lg">
+            <h1 class="text-2xl font-bold">Yeka Cleansing</h1>
+            <p class="text-sm opacity-80">Smart Asset Management | Dev: Alex</p>
+        </header>
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState('news');
-
-  return (
-    <div className="min-h-screen bg-gray-50 pb-20 font-sans">
-      {/* Header */}
-      <header className="bg-green-700 text-white p-6 shadow-lg">
-        <h1 className="text-2xl font-bold">Yeka Cleansing</h1>
-        <p className="text-sm opacity-80">Smart Asset Management | Dev: Alex</p>
-      </header>
-
-      {/* Main Content */}
-      <main className="p-4">
-        {activeTab === 'news' && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold text-gray-800">Latest News</h2>
-            <div className="bg-white p-4 rounded-xl shadow border-l-4 border-green-500">
-              <span className="text-xs font-bold text-green-600 uppercase">Woreda 9</span>
-              <h3 className="font-bold text-lg">Compost Training</h3>
-              <p className="text-gray-600 text-sm">Successful institutional training conducted today.</p>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'assets' && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold text-gray-800">Asset Tracking</h2>
-            <div className="bg-white p-4 rounded-xl shadow flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 text-blue-600 rounded-lg"><Truck size={24} /></div>
-                <div>
-                  <h3 className="font-bold">Waste Compactor 01</h3>
-                  <p className="text-xs text-gray-500">Active • Woreda 11</p>
+        <main class="p-4 flex-grow">
+            <div id="content">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Latest News</h2>
+                <div class="bg-white p-4 rounded-xl shadow border-l-4 border-green-500 mb-4">
+                    <span class="text-xs font-bold text-green-600 uppercase">Woreda 9</span>
+                    <h3 class="font-bold text-lg">Compost Training</h3>
+                    <p class="text-gray-600 text-sm">Successful institutional training conducted today.</p>
                 </div>
-              </div>
-              <ChevronRight className="text-gray-400" />
             </div>
-          </div>
-        )}
-      </main>
+        </main>
 
-      {/* Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3 shadow-2xl">
-        <button onClick={() => setActiveTab('news')} className={`flex flex-col items-center ${activeTab === 'news' ? 'text-green-700' : 'text-gray-400'}`}>
-          <Newspaper size={24} /><span className="text-xs">News</span>
-        </button>
-        <button onClick={() => setActiveTab('assets')} className={`flex flex-col items-center ${activeTab === 'assets' ? 'text-green-700' : 'text-gray-400'}`}>
-          <Truck size={24} /><span className="text-xs">Assets</span>
-        </button>
-        <button onClick={() => setActiveTab('report')} className={`flex flex-col items-center ${activeTab === 'report' ? 'text-green-700' : 'text-gray-400'}`}>
-          <AlertCircle size={24} /><span className="text-xs">Report</span>
-        </button>
-      </nav>
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t flex justify-around p-3 shadow-2xl">
+            <button onclick="changeTab('news')" class="flex flex-col items-center text-green-600">
+                <span class="text-xs font-bold">News</span>
+            </button>
+            <button onclick="changeTab('assets')" class="flex flex-col items-center text-gray-400">
+                <span class="text-xs font-bold">Assets</span>
+            </button>
+            <button onclick="changeTab('report')" class="flex flex-col items-center text-gray-400">
+                <span class="text-xs font-bold">Report</span>
+            </button>
+        </nav>
     </div>
-  );
-}
+
+    <script>
+        function changeTab(tab) {
+            const content = document.getElementById('content');
+            if(tab === 'news') {
+                content.innerHTML = '<h2 class="text-xl font-bold mb-4">Latest News</h2><div class="bg-white p-4 rounded-xl shadow border-l-4 border-green-500"><span class="text-xs font-bold text-green-600 uppercase">Woreda 9</span><h3 class="font-bold text-lg">Compost Training</h3><p class="text-gray-600 text-sm">Training in progress.</p></div>';
+            } else if(tab === 'assets') {
+                content.innerHTML = '<h2 class="text-xl font-bold mb-4">Asset Tracking</h2><div class="bg-blue-50 p-4 rounded-xl border border-blue-200"><h3 class="font-bold text-blue-800">Waste Compactor 01</h3><p class="text-sm text-blue-600">Status: Active • Woreda 11</p></div>';
+            } else if(tab === 'report') {
+                content.innerHTML = '<h2 class="text-xl font-bold mb-4">Daily Report</h2><textarea class="w-full border p-3 rounded-lg h-32 mb-2" placeholder="የዕለት ሪፖርት እዚህ ይጻፉ..."></textarea><button class="bg-green-700 text-white w-full py-3 rounded-lg font-bold">Submit Report</button>';
+            }
+        }
+    </script>
+</body>
+</html>
